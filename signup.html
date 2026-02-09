@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Bandlabs Creative Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ──────────────────────────────────────────────── */
+        /* Core & reused styles from previous pages */
+        /* ──────────────────────────────────────────────── */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        :root {
+            --primary-dark: #1a2e2e;
+            --primary-green: #d4f1e8;
+            --accent-teal: #2d5d5d;
+            --text-dark: #0a1f1f;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: white;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::selection { background: var(--accent-teal); color: white; }
+        img { display: block; max-width: 100%; height: auto; }
+        a:focus, button:focus, input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--accent-teal); outline-offset: 4px;
+        }
+
+        /* Header (identical) */
+        header {
+            position: fixed; top: 0; left: 0; right: 0;
+            padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--text-dark); text-decoration: none; }
+        .logo svg { width: 28px; height: 28px; }
+        nav { display: flex; gap: 3rem; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.95rem; position: relative; transition: color 0.3s ease; }
+        nav a:hover, nav a.active { color: var(--accent-teal); }
+        nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent-teal); transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        .nav-actions { display: flex; align-items: center; gap: 2rem; }
+        .btn-signup {
+            background: var(--text-dark); color: white; padding: 0.75rem 1.75rem; border-radius: 25px;
+            text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; border: 2px solid var(--text-dark);
+        }
+        .btn-signup:hover { background: transparent; color: var(--text-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+        /* Mobile Menu */
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .mobile-menu-btn span { width: 25px; height: 3px; background: var(--text-dark); border-radius: 2px; transition: all 0.3s ease; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 0; right: 0; background: white; padding: 2rem 5%; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 999; }
+        .mobile-menu.active { display: block; }
+        .mobile-menu nav { display: flex; flex-direction: column; gap: 1.5rem; }
+        .mobile-menu nav a { font-size: 1.1rem; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; }
+        @media (max-width: 768px) { .mobile-menu-btn { display: flex; } .nav-actions nav { display: none; } }
+
+        /* Hero */
+        .page-hero {
+            margin-top: 80px; padding: 7rem 5% 5rem;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #e8f5f1 100%);
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-family: 'Space Grotesk', sans-serif; font-size: 4.2rem; font-weight: 700;
+            color: var(--text-dark); margin-bottom: 1.5rem; line-height: 1.1;
+        }
+        .page-hero p { font-size: 1.3rem; color: #4a5555; max-width: 720px; margin: 0 auto; line-height: 1.7; }
+
+        /* Signup Section */
+        .signup-section { padding: 6rem 5%; background: white; }
+        .signup-container {
+            max-width: 900px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+        }
+        .signup-info h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2.6rem; margin-bottom: 1.5rem; }
+        .signup-info p { font-size: 1.1rem; line-height: 1.8; color: #4a5555; margin-bottom: 2rem; }
+        .benefits-list { list-style: none; margin-bottom: 2.5rem; }
+        .benefits-list li {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+            font-size: 1.05rem; color: var(--text-dark);
+        }
+        .benefits-list svg { width: 24px; height: 24px; color: var(--accent-teal); flex-shrink: 0; }
+
+        /* Form */
+        .signup-form {
+            background: var(--gray-light); padding: 3.5rem 3rem;
+            border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+        .signup-form h2 {
+            font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; margin-bottom: 2rem;
+        }
+        .form-group { margin-bottom: 1.8rem; }
+        .form-group label {
+            display: block; margin-bottom: 0.6rem; font-weight: 500; color: var(--text-dark);
+        }
+        input, select, textarea {
+            width: 100%; padding: 1rem 1.2rem; border: 2px solid #e0e0e0;
+            border-radius: 12px; font-size: 1rem; font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--accent-teal);
+            box-shadow: 0 0 0 4px rgba(45,93,93,0.15);
+        }
+        .password-group { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 640px) { .password-group { grid-template-columns: 1fr; } }
+        .btn-submit {
+            background: var(--text-dark); color: white; padding: 1.2rem; border: none;
+            border-radius: 30px; font-size: 1.05rem; font-weight: 600; cursor: pointer;
+            transition: all 0.4s ease; width: 100%;
+        }
+        .btn-submit:hover {
+            background: var(--accent-teal); transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45,93,93,0.3);
+        }
+        .form-footer { margin-top: 2rem; text-align: center; font-size: 0.95rem; color: #4a5555; }
+        .form-footer a { color: var(--accent-teal); text-decoration: none; font-weight: 500; }
+        .form-footer a:hover { text-decoration: underline; }
+
+        /* CTA */
+        .cta {
+            padding: 6rem 5%; background: linear-gradient(135deg, var(--primary-green) 0%, #e8f5f1 100%);
+            text-align: center;
+        }
+        .cta h2 { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
+        .cta p { font-size: 1.2rem; color: #4a5555; margin-bottom: 2.5rem; line-height: 1.7; }
+        .btn-primary {
+            display: inline-block; background: var(--text-dark); color: white;
+            padding: 1.2rem 3rem; border-radius: 30px; text-decoration: none;
+            font-weight: 600; font-size: 1.1rem; transition: all 0.4s ease;
+            border: 2px solid var(--text-dark);
+        }
+        .btn-primary:hover {
+            background: var(--accent-teal); border-color: var(--accent-teal);
+            transform: translateY(-3px); box-shadow: 0 10px 25px rgba(45,93,93,0.3);
+        }
+
+        /* Footer (same) */
+        .footer { padding: 5rem 5% 2rem; background: var(--accent-teal); color: white; }
+        .footer-content { max-width: 1400px; margin: 0 auto; }
+        .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+        .footer-column h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; color: white; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.75rem; }
+        .footer-column a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.95rem; transition: color 0.3s ease; }
+        .footer-column a:hover { color: white; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); }
+        .footer-social { display: flex; gap: 1rem; }
+        .footer-social a {
+            width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+        }
+        .footer-social a:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+        .footer-social svg { width: 20px; height: 20px; color: white; }
+        .footer-copyright { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .signup-container { grid-template-columns: 1fr; gap: 4rem; }
+            .page-hero h1 { font-size: 3.4rem; }
+        }
+        @media (max-width: 640px) {
+            .page-hero { padding: 5rem 5% 3.5rem; }
+            .page-hero h1 { font-size: 2.6rem; }
+            .signup-form { padding: 2.5rem 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="6" fill="#2d5d5d"/>
+                <circle cx="16" cy="16" r="6" fill="#d4f1e8"/>
+            </svg>
+            BANDLABS
+        </a>
+        
+        <div class="nav-actions">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="signup.html" class="btn-signup">Sign up</a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <h1>Join Bandlabs Today</h1>
+        <p>Start your creative journey with us. Create an account to submit projects, track progress, share files, and collaborate seamlessly.</p>
+    </section>
+
+    <!-- Signup Section -->
+    <section class="signup-section">
+        <div class="signup-container">
+            <!-- Left: Info & Benefits -->
+            <div class="signup-info">
+                <h2>Why Sign Up?</h2>
+                <p>Whether you're launching a new brand, redesigning your website, or need powerful visuals — our client portal makes collaboration fast, secure, and enjoyable.</p>
+
+                <ul class="benefits-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        Dedicated project dashboard & real-time updates
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        Secure file sharing & feedback tools
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        Priority support & faster turnaround
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        Access to exclusive resources & templates
+                    </li>
+                </ul>
+
+                <p>Already have an account? <a href="#">Log in here</a></p>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="signup-form">
+                <h2>Create Your Account</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+234 ...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectType">What are you interested in?</label>
+                        <select id="projectType" name="projectType" required>
+                            <option value="" disabled selected>Select project type</option>
+                            <option value="branding">Branding & Identity</option>
+                            <option value="web">Web Design & Development</option>
+                            <option value="graphic">Graphic Design & Assets</option>
+                            <option value="other">Something else</option>
+                        </select>
+                    </div>
+
+                    <div class="password-group">
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Tell us a bit about your project (optional)</label>
+                        <textarea id="message" name="message" placeholder="e.g., I'm looking to rebrand my startup..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Create Account & Get Started</button>
+
+                    <div class="form-footer">
+                        By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Build Something Amazing?</h2>
+            <p>Sign up now and let's turn your vision into reality.</p>
+            <a href="#signup-form" class="btn-primary">Sign Up Now →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#branding">Branding</a></li>
+                        <li><a href="services.html#webdesign">Web Design</a></li>
+                        <li><a href="services.html#graphicdesign">Graphic Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html#team">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.225.223 2.692.072 7.05.014 8.33 0 8.74 0 12c0 3.26.014 3.668.072 4.948.15 4.358 2.667 6.825 6.98 6.977 1.281.058 1.689.072 4.948.072 3.26 0 3.668-.014 4.948-.072 4.354-.152 6.782-2.619 6.977-6.977.058-1.28.072-1.689.072-4.948 0-3.26-.014-3.668-.072-4.948-.195-4.358-2.623-6.825-6.977-6.977C15.668.014 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" fill="currentColor"/></svg>
+                    </a>
+                </div>
+                <p class="footer-copyright">© 2026 Bandlabs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+            document.addEventListener('click', e => {
+                if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileMenuBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
